@@ -6121,3 +6121,18 @@ section:not(:first-of-type),
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+.gu-rank-desktop {
+  display: none !important;
+}
+.gu-rank-mobile {
+  display: block !important;
+}
+@media (min-width: 768px) {
+  .gu-rank-desktop {
+    display: block !important;
+  }
+  .gu-rank-mobile {
+    display: none !important;
+  }
+}

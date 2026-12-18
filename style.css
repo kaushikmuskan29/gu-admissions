@@ -6093,15 +6093,15 @@ section:first-of-type p {
 /* Tighter spacing above and below main section headings (mobile & desktop) */
 section:not(:first-of-type),
 [class^="gu-"][class*="-section"] {
-  padding-top: 1.25rem !important;
-  padding-bottom: 1.25rem !important;
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
 }
 
 @media (min-width: 1024px) {
   section:not(:first-of-type),
   [class^="gu-"][class*="-section"] {
-    padding-top: 1.75rem !important;
-    padding-bottom: 1.75rem !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
   }
 }
 
@@ -6135,4 +6135,31 @@ section:not(:first-of-type),
   .gu-rank-mobile {
     display: none !important;
   }
+}
+
+/* Hide horizontal scrollbar on carousel rows */
+.gu-scroll-row {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.gu-scroll-row::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Uniform spacing between all main headings and their orange divider */
+[class^="gu-"][class*="-heading"],
+section > div > h2,
+section > div > div > h2,
+section > div > div > p.font-heading {
+  margin-bottom: 7px !important;
+}
+
+[class^="gu-"][class*="-divider"]:not(.gu-stars-divider):not(.gu-campus-divider),
+.w-20.h-1 {
+  margin-top: 0 !important;
+  width: 5rem !important;
+  height: 4px !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(90deg, #E8871A, #f59e0b) !important;
 }

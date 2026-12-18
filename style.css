@@ -3010,6 +3010,35 @@ C:\Users\sk578\Downloads\Adminssion-GU\Adminssion-GU\index.html
   }
 }
 
+@media (max-width: 639px) {
+  .gu-recruiters-showcase {
+    overflow: hidden;
+  }
+
+  .gu-recruiters-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    grid-auto-columns: calc((100vw - 3.5rem) / 3);
+    gap: 0.625rem;
+    width: max-content;
+    animation: gu-recruiters-slideshow 18s linear infinite alternate;
+  }
+
+  .gu-recruiters-grid:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes gu-recruiters-slideshow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 .gu-recruiter-card {
   position: relative;
   display: flex;
@@ -3387,8 +3416,8 @@ C:\Users\sk578\Downloads\Adminssion-GU\Adminssion-GU\index.html
 
 .gu-campus-features {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
 @media (min-width: 640px) {
@@ -4796,8 +4825,8 @@ section:has(.awards-embla) h2 {
 .gu-univ-banner img {
   display: block;
   width: 100%;
-  max-width: 960px;
-  max-height: 460px;
+  max-width: 1280px;
+  max-height: 620px;
   object-fit: cover;
   margin-left: auto !important;
   margin-right: auto !important;
@@ -5069,7 +5098,8 @@ section:has(.awards-embla) h2 {
   text-transform: uppercase;
   line-height: 1;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.01);
+  opacity: 0.2;
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
@@ -5926,4 +5956,134 @@ body .student-widget .student-widget__link {
 .gu-sticky-enquire:hover {
   background: #d94f00;
   color: #ffffff;
+}
+
+/* ==========================================================================
+   Global Text Alignment & Wrapping Consistency
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+main p,
+section p,
+article p {
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* Preserve intentional centered/right-aligned UI elements */
+.text-center,
+.text-center p,
+[class*="-header"] p,
+[class*="-subtitle"],
+[class*="-caption"],
+[class*="-stat-"] p,
+[class*="-badge"] p,
+.gu-star-name,
+button p,
+a p,
+footer p {
+  text-align: inherit;
+  hyphens: none;
+}
+
+.text-center {
+  text-align: center;
+}
+
+ul, ol, li {
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* Keep Why Join GU center hub text static */
+.gu-why-hub-state.gu-why-hub-0 {
+  display: flex !important;
+  opacity: 1 !important;
+}
+
+.gu-why-hub-state:not(.gu-why-hub-0) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Desktop Section & Container Homogeneity (>= 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  [class^="gu-"][class*="-section"] {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  [class^="gu-"][class*="-container"] {
+    max-width: 1280px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+
+  [class^="gu-"][class*="-header"] {
+    margin-bottom: 2.25rem !important;
+  }
+}
+
+/* ==========================================================================
+   Center All Section Headings
+   ========================================================================== */
+[class^="gu-"][class*="-header"]:not(.gu-stars-header):not(.gu-campus-header),
+section > div > h2:not(.gu-stars-heading):not(.gu-campus-heading),
+[class^="gu-"][class*="-heading"]:not(.gu-stars-heading):not(.gu-campus-heading) {
+  text-align: center !important;
+  color: #0A1F44 !important;
+}
+
+[class^="gu-"][class*="-divider"]:not(.gu-stars-divider):not(.gu-campus-divider) {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  background: linear-gradient(90deg, #E8871A, #f59e0b) !important;
+}
+
+.gu-star-name-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.gu-star-card .gu-star-name-wrap {
+  position: absolute;
+  z-index: 2;
+  text-align: left !important;
+}
+
+.gu-star-card .gu-star-name,
+.gu-star-name-wrap p {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+}
+
+section:first-of-type h1,
+section:first-of-type p {
+  text-align: left !important;
+}
+
+.gu-campus-card {
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+.gu-campus-card h3,
+.gu-campus-card h4,
+.gu-campus-card-title {
+  text-align: left !important;
+  align-self: flex-start !important;
+}
+
+[class*="prog"] [class*="-heading"],
+[class*="prog"] h2,
+[class*="prog"] h3 {
+  text-align: left !important;
 }

@@ -174,7 +174,7 @@
     </div>
   </section>  <section class="gu-testimonials-section">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-6 md:mb-8">
+      <div class="text-center mb-3 md:mb-4">
         <p class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-primary-600 mb-3">From Campus to
           Corporate Success</p>
         <div class="w-20 h-1 bg-gradient-to-r from-accent-400 to-accent-600 mx-auto rounded-full"></div>
@@ -2296,5 +2296,61 @@
       }
     });
   });
+</script>
+<script>
+  (function () {
+    if (window.innerWidth < 640) {
+      var grid = document.querySelector('.gu-recruiters-grid');
+      if (grid) grid.innerHTML += grid.innerHTML;
+    }
+  })();
+</script>
+<script>
+  (function () {
+    if (window.innerWidth >= 640) return;
+    var cards = document.querySelectorAll('.gu-campus-features .gu-campus-card');
+    if (cards.length < 6) return;
+    var showSecond = false;
+    var dotsList = [];
+    for (var i = 0; i < 6; i += 2) {
+      var dots = document.createElement('div');
+      dots.style.cssText = 'display:flex;justify-content:center;gap:6px;margin:-4px 0 8px;';
+      dots.innerHTML = '<span style="width:7px;height:7px;border-radius:9999px;background:#0A1F44;transition:opacity .3s;"></span><span style="width:7px;height:7px;border-radius:9999px;background:#0A1F44;opacity:.25;transition:opacity .3s;"></span>';
+      cards[i + 1].insertAdjacentElement('afterend', dots);
+      dotsList.push(dots);
+    }
+    function updatePairs() {
+      for (var i = 0; i < 6; i += 2) {
+        cards[i].style.display = showSecond ? 'none' : 'flex';
+        cards[i + 1].style.display = showSecond ? 'flex' : 'none';
+        var spans = dotsList[i / 2].children;
+        spans[0].style.opacity = showSecond ? '0.25' : '1';
+        spans[1].style.opacity = showSecond ? '1' : '0.25';
+      }
+    }
+    updatePairs();
+    var timer = setInterval(function () {
+      showSecond = !showSecond;
+      updatePairs();
+    }, 3500);
+
+    var container = document.querySelector('.gu-campus-features');
+    var startX = 0;
+    container.addEventListener('touchstart', function (e) {
+      startX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    container.addEventListener('touchend', function (e) {
+      var diff = e.changedTouches[0].clientX - startX;
+      if (Math.abs(diff) > 35) {
+        showSecond = !showSecond;
+        updatePairs();
+        clearInterval(timer);
+        timer = setInterval(function () {
+          showSecond = !showSecond;
+          updatePairs();
+        }, 3500);
+      }
+    }, { passive: true });
+  })();
 </script>
 </html>

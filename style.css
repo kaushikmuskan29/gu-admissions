@@ -3022,7 +3022,7 @@ C:\Users\sk578\Downloads\Adminssion-GU\Adminssion-GU\index.html
     grid-auto-columns: calc((100vw - 3.5rem) / 3);
     gap: 0.625rem;
     width: max-content;
-    animation: gu-recruiters-slideshow 18s linear infinite alternate;
+    animation: gu-recruiters-slideshow 18s linear infinite;
   }
 
   .gu-recruiters-grid:hover {
@@ -6086,4 +6086,38 @@ section:first-of-type p {
 [class*="prog"] h2,
 [class*="prog"] h3 {
   text-align: left !important;
+}
+
+
+
+/* Tighter spacing above and below main section headings (mobile & desktop) */
+section:not(:first-of-type),
+[class^="gu-"][class*="-section"] {
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.25rem !important;
+}
+
+@media (min-width: 1024px) {
+  section:not(:first-of-type),
+  [class^="gu-"][class*="-section"] {
+    padding-top: 1.75rem !important;
+    padding-bottom: 1.75rem !important;
+  }
+}
+
+[class^="gu-"][class*="-header"] {
+  margin-bottom: 1.25rem !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+[class^="gu-"][class*="-heading"] {
+  margin-top: 0 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+@media (max-width: 639px) {
+  .gu-campus-features {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }
